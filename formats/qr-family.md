@@ -36,6 +36,31 @@ const decoded = decodeQR(matrix);
 console.log(decoded.text);
 ```
 
+### FNC1 separators when reading
+
+The reader retains the FNC1 mode from the symbol. With FNC1 active, a single
+`%` in an Alphanumeric segment becomes the group separator, character code 29
+(`\u001D`). An escaped pair `%%` becomes one literal `%`. Without FNC1, percent
+characters remain unchanged. The reader does not infer FNC1 from the payload.
+
+Escapes apply within each Alphanumeric segment. A percent at the end of one
+segment and a percent at the start of the next are two separate separators,
+not an escaped pair. Byte segments retain their text and raw bytes; the FNC1
+rule does not replace their percent characters. Numeric and Kanji decoding
+also keep their existing behavior. ECI changes do not clear the FNC1 state.
+
+FNC1 first position activates the GS1 separator rule. FNC1 second position
+also activates the rule. The reader converts its eight-bit application
+indicator and returns it before the payload in `text`: values 0–99 become two
+digits, and values 165–190 or 197–222 become `A`–`Z` or `a`–`z` (ASCII plus 100).
+Other values produce `FormatError`. The indicator does not change raw `bytes`
+and is not exposed as metadata. This fix does not validate GS1 Application Identifiers or add a
+GS1 QR writer option. `encodeQR()` still creates ordinary QR payloads.
+FNC1 must occur once, after optional ECI or Structured Append headers and
+immediately before the first data segment. Repeated FNC1, FNC1 after data,
+or a header between FNC1 and the first data segment produces `FormatError`.
+An empty data segment still counts as data. Later ECI changes remain supported.
+
 ### Byte text and ECI
 
 The writer uses ECI 3 for non-ASCII ISO-8859-1 byte text and ECI 26 for UTF-8
