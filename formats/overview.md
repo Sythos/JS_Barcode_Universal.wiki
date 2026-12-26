@@ -113,7 +113,7 @@ that outcome through its own subpath instead of `encode()`/`decode()`.
 | --- | --- | :---: | :---: | :---: | :---: | --- |
 | KarTrak ACI (experimental) | `@sythos/js_barcode_universal/kartrak` | 1D | Linear | ✅ | ✅ | Colour-coded — produces `PolychromeMatrix`, not `BitMatrix`. See [kartrak.md](https://sythos.github.io/JS_Barcode_Universal/formats/kartrak/). |
 | JAB Code (experimental) | `@sythos/js_barcode_universal/jabcode` | 2D | Matrix | ✅ | ✅ | Colour-coded, same reason as KarTrak. See [jabcode.md](https://sythos.github.io/JS_Barcode_Universal/formats/jabcode/). |
-| vCard | `@sythos/js_barcode_universal/payloads` | 2D | Matrix | ✅ | ✅ | Payload convention on `qr` (RFC 6350). See [qr-family.md](https://sythos.github.io/JS_Barcode_Universal/formats/qr-family/). |
+| vCard | `@sythos/js_barcode_universal/payloads` | 2D | Matrix | ✅ | ✅ | Payload convention on `qr` (vCard 3.0, RFC 2426). See [qr-family.md](https://sythos.github.io/JS_Barcode_Universal/formats/qr-family/). |
 | SPARQCode | `@sythos/js_barcode_universal/payloads` | 2D | Matrix | ✅ | ✅ | Payload convention on `qr`. See [qr-family.md](https://sythos.github.io/JS_Barcode_Universal/formats/qr-family/). |
 | Swiss QR-bill | `@sythos/js_barcode_universal/payloads` | 2D | Matrix | ✅ | ✅ | Payload convention on `qr`. See [qr-family.md](https://sythos.github.io/JS_Barcode_Universal/formats/qr-family/). |
 | SEPA / EPC QR Code | `@sythos/js_barcode_universal/payloads` | 2D | Matrix | ✅ | ✅ | Payload convention on `qr`. See [qr-family.md](https://sythos.github.io/JS_Barcode_Universal/formats/qr-family/). |
